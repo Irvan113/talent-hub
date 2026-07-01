@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: talent-hub
+    env: docker
+    region: singapore
+    plan: free
+    branch: main
+    envVars:
+      - key: APP_NAME
+        value: "Talent Hub"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        value: base64:V4U1qW2XhZ+zB1mB/oX1y1Z0qH9vVbM4cK+JqK5M3Yc=
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: talent-hub-db
+          property: connectionString
+
+databases:
+  - name: talent-hub-db
+    databaseName: talenthub
+    user: talenthub
+    region: singapore
+    plan: free
